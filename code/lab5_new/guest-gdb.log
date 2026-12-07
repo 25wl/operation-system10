@@ -1,0 +1,225 @@
+Breakpoint 1 at 0xffffffffc0204a86: file kern/process/proc.c, line 532.
+Continuing.
+
+Breakpoint 1, do_execve (name=name@entry=0xffffffffc0207ac0 "hello", len=5, binary=0xffffffffc025f740 "\177ELF\002\001\001", size=size@entry=40320) at kern/process/proc.c:532
+532	    struct mm_struct *mm = current->mm;
+Run till exit from #0  do_execve (name=name@entry=0xffffffffc0207ac0 "hello", len=5, binary=0xffffffffc025f740 "\177ELF\002\001\001", size=size@entry=40320) at kern/process/proc.c:532
+kernel_execve (size=40320, binary=<optimized out>, name=0xffffffffc0207ac0 "hello") at kern/process/proc.c:623
+623	    if (ret != 0) {
+Value returned is $1 = 0
+add symbol table from file "obj/__user_hello.out"
+Reading symbols from obj/__user_hello.out...
+Breakpoint 2 at 0x8000b6: file user/libs/syscall.c, line 61.
+Continuing.
+
+Breakpoint 2, sys_getpid () at user/libs/syscall.c:61
+61	    return syscall(SYS_getpid);
+1: x/i $pc
+=> 0x8000b6 <sys_getpid>:	li	a0,18
+=> 0x8000b6 <sys_getpid>:	li	a0,18
+   0x8000b8 <sys_getpid+2>:	j	0x800076 <syscall>
+   0x8000ba <sys_putc>:	mv	a1,a0
+   0x8000bc <sys_putc+2>:	li	a0,30
+   0x8000be <sys_putc+4>:	j	0x800076 <syscall>
+   0x8000c0 <exit>:	addi	sp,sp,-16
+   0x8000c2 <exit+2>:	sd	ra,8(sp)
+   0x8000c4 <exit+4>:	jal	ra,0x8000b0 <sys_exit>
+   0x8000c8 <exit+8>:	auipc	a0,0x0
+   0x8000cc <exit+12>:	addi	a0,a0,1120
+   0x8000d0 <exit+16>:	jal	ra,0x800040 <cprintf>
+   0x8000d4 <exit+20>:	j	0x8000d4 <exit+20>
+   0x8000d6 <getpid>:	j	0x8000b6 <sys_getpid>
+   0x8000d8 <umain>:	addi	sp,sp,-16
+   0x8000da <umain+2>:	sd	ra,8(sp)
+   0x8000dc <umain+4>:	jal	ra,0x8004ee <main>
+   0x8000e0 <umain+8>:	jal	ra,0x8000c0 <exit>
+   0x8000e4 <printnum>:	slli	a6,a3,0x20
+   0x8000e8 <printnum+4>:	addi	sp,sp,-48
+   0x8000ea <printnum+6>:	srli	a6,a6,0x20
+   0x8000ee <printnum+10>:	sd	s4,0(sp)
+   0x8000f0 <printnum+12>:	remu	s4,a2,a6
+   0x8000f4 <printnum+16>:	sd	s0,32(sp)
+   0x8000f6 <printnum+18>:	sd	s1,24(sp)
+   0x8000f8 <printnum+20>:	sd	s2,16(sp)
+   0x8000fa <printnum+22>:	sd	ra,40(sp)
+   0x8000fc <printnum+24>:	sd	s3,8(sp)
+   0x8000fe <printnum+26>:	mv	s1,a0
+   0x800100 <printnum+28>:	mv	s2,a1
+   0x800102 <printnum+30>:	addiw	s0,a4,-1
+0x00000000008000b8	61	    return syscall(SYS_getpid);
+1: x/i $pc
+=> 0x8000b8 <sys_getpid+2>:	j	0x800076 <syscall>
+syscall (num=num@entry=18) at user/libs/syscall.c:15
+15	        a[i] = va_arg(ap, uint64_t);
+1: x/i $pc
+=> 0x800076 <syscall>:	addi	sp,sp,-144
+0x0000000000800078	9	syscall(int64_t num, ...) {
+1: x/i $pc
+=> 0x800078 <syscall+2>:	sd	a4,112(sp)
+0x000000000080007a	15	        a[i] = va_arg(ap, uint64_t);
+1: x/i $pc
+=> 0x80007a <syscall+4>:	sd	a4,64(sp)
+0x000000000080007c	15	        a[i] = va_arg(ap, uint64_t);
+1: x/i $pc
+=> 0x80007c <syscall+6>:	addi	a4,sp,128
+0x000000000080007e	9	syscall(int64_t num, ...) {
+1: x/i $pc
+=> 0x80007e <syscall+8>:	sd	a0,8(sp)
+0x0000000000800080	9	syscall(int64_t num, ...) {
+1: x/i $pc
+=> 0x800080 <syscall+10>:	sd	a1,88(sp)
+0x0000000000800082	9	syscall(int64_t num, ...) {
+1: x/i $pc
+=> 0x800082 <syscall+12>:	sd	a2,96(sp)
+0x0000000000800084	9	syscall(int64_t num, ...) {
+1: x/i $pc
+=> 0x800084 <syscall+14>:	sd	a3,104(sp)
+0x0000000000800086	9	syscall(int64_t num, ...) {
+1: x/i $pc
+=> 0x800086 <syscall+16>:	sd	a5,120(sp)
+0x0000000000800088	9	syscall(int64_t num, ...) {
+1: x/i $pc
+=> 0x800088 <syscall+18>:	sd	a6,128(sp)
+0x000000000080008a	9	syscall(int64_t num, ...) {
+1: x/i $pc
+=> 0x80008a <syscall+20>:	sd	a7,136(sp)
+0x000000000080008c	15	        a[i] = va_arg(ap, uint64_t);
+1: x/i $pc
+=> 0x80008c <syscall+22>:	sd	a1,40(sp)
+15	        a[i] = va_arg(ap, uint64_t);
+1: x/i $pc
+=> 0x80008e <syscall+24>:	sd	a2,48(sp)
+15	        a[i] = va_arg(ap, uint64_t);
+1: x/i $pc
+=> 0x800090 <syscall+26>:	sd	a3,56(sp)
+15	        a[i] = va_arg(ap, uint64_t);
+1: x/i $pc
+=> 0x800092 <syscall+28>:	sd	a4,32(sp)
+0x0000000000800094	15	        a[i] = va_arg(ap, uint64_t);
+1: x/i $pc
+=> 0x800094 <syscall+30>:	sd	a5,72(sp)
+19	    asm volatile (
+1: x/i $pc
+=> 0x800096 <syscall+32>:	ld	a0,8(sp)
+0x0000000000800098	19	    asm volatile (
+1: x/i $pc
+=> 0x800098 <syscall+34>:	ld	a1,40(sp)
+0x000000000080009a	19	    asm volatile (
+1: x/i $pc
+=> 0x80009a <syscall+36>:	ld	a2,48(sp)
+0x000000000080009c	19	    asm volatile (
+1: x/i $pc
+=> 0x80009c <syscall+38>:	ld	a3,56(sp)
+0x000000000080009e	19	    asm volatile (
+1: x/i $pc
+=> 0x80009e <syscall+40>:	ld	a4,64(sp)
+0x00000000008000a0	19	    asm volatile (
+1: x/i $pc
+=> 0x8000a0 <syscall+42>:	ld	a5,72(sp)
+0x00000000008000a2	19	    asm volatile (
+1: x/i $pc
+=> 0x8000a2 <syscall+44>:	ecall
+pc             0x8000a2	0x8000a2 <syscall+44>
+a0             0x12	18
+sp             0x7fffff50	0x7fffff50
+$2 = 0x8000a2
+0xffffffffc0200de8 in __alltraps () at kern/trap/trapentry.S:127
+127	    SAVE_ALL
+1: x/i $pc
+=> 0xffffffffc0200de8 <__alltraps+4>:	bnez	sp,0xffffffffc0200df0 <__alltraps+12>
+Breakpoint 3 at 0xffffffffc02059b4: file kern/syscall/syscall.c, line 120.
+Continuing.
+
+Breakpoint 3, sys_getpid (arg=0xffffffffc04b1d38) at kern/syscall/syscall.c:120
+120	    return current->pid;
+1: x/i $pc
+=> 0xffffffffc02059b4 <sys_getpid>:	auipc	a5,0xa6
+$3 = 2
+$4 = 18
+$5 = 0x8000a6
+#0  sys_getpid (arg=0xffffffffc04b1d38) at kern/syscall/syscall.c:120
+#1  0xffffffffc0205b8e in syscall () at kern/syscall/syscall.c:144
+#2  0xffffffffc0200d88 in trap_dispatch (tf=<optimized out>) at kern/trap/trap.c:170
+#3  trap (tf=<optimized out>) at kern/trap/trap.c:194
+#4  0xffffffffc0200e54 in __alltraps () at kern/trap/trapentry.S:132
+Backtrace stopped: frame did not save the PC
+Breakpoint 4 at 0xffffffffc0200e54: file kern/trap/trapentry.S, line 138.
+Continuing.
+
+Breakpoint 4, __trapret () at kern/trap/trapentry.S:138
+138	    RESTORE_ALL
+1: x/i $pc
+=> 0xffffffffc0200e54 <__trapret>:	ld	t0,256(sp)
+Dump of assembler code for function __trapret:
+=> 0xffffffffc0200e54 <+0>:	ld	t0,256(sp)
+   0xffffffffc0200e56 <+2>:	andi	t1,t0,256
+   0xffffffffc0200e5a <+6>:	bnez	t1,0xffffffffc0200e68 <__trapret+20>
+   0xffffffffc0200e5e <+10>:	addi	t1,sp,288
+   0xffffffffc0200e62 <+14>:	csrw	sscratch,t1
+   0xffffffffc0200e66 <+18>:	j	0xffffffffc0200e6c <__trapret+24>
+   0xffffffffc0200e68 <+20>:	csrw	sscratch,zero
+   0xffffffffc0200e6c <+24>:	ld	t1,264(sp)
+   0xffffffffc0200e6e <+26>:	csrw	sstatus,t0
+   0xffffffffc0200e72 <+30>:	csrw	sepc,t1
+   0xffffffffc0200e76 <+34>:	ld	ra,8(sp)
+   0xffffffffc0200e78 <+36>:	ld	gp,24(sp)
+   0xffffffffc0200e7a <+38>:	ld	tp,32(sp)
+   0xffffffffc0200e7c <+40>:	ld	t0,40(sp)
+   0xffffffffc0200e7e <+42>:	ld	t1,48(sp)
+   0xffffffffc0200e80 <+44>:	ld	t2,56(sp)
+   0xffffffffc0200e82 <+46>:	ld	s0,64(sp)
+   0xffffffffc0200e84 <+48>:	ld	s1,72(sp)
+   0xffffffffc0200e86 <+50>:	ld	a0,80(sp)
+   0xffffffffc0200e88 <+52>:	ld	a1,88(sp)
+   0xffffffffc0200e8a <+54>:	ld	a2,96(sp)
+   0xffffffffc0200e8c <+56>:	ld	a3,104(sp)
+   0xffffffffc0200e8e <+58>:	ld	a4,112(sp)
+   0xffffffffc0200e90 <+60>:	ld	a5,120(sp)
+   0xffffffffc0200e92 <+62>:	ld	a6,128(sp)
+   0xffffffffc0200e94 <+64>:	ld	a7,136(sp)
+   0xffffffffc0200e96 <+66>:	ld	s2,144(sp)
+   0xffffffffc0200e98 <+68>:	ld	s3,152(sp)
+   0xffffffffc0200e9a <+70>:	ld	s4,160(sp)
+   0xffffffffc0200e9c <+72>:	ld	s5,168(sp)
+   0xffffffffc0200e9e <+74>:	ld	s6,176(sp)
+   0xffffffffc0200ea0 <+76>:	ld	s7,184(sp)
+   0xffffffffc0200ea2 <+78>:	ld	s8,192(sp)
+   0xffffffffc0200ea4 <+80>:	ld	s9,200(sp)
+   0xffffffffc0200ea6 <+82>:	ld	s10,208(sp)
+   0xffffffffc0200ea8 <+84>:	ld	s11,216(sp)
+   0xffffffffc0200eaa <+86>:	ld	t3,224(sp)
+   0xffffffffc0200eac <+88>:	ld	t4,232(sp)
+   0xffffffffc0200eae <+90>:	ld	t5,240(sp)
+   0xffffffffc0200eb0 <+92>:	ld	t6,248(sp)
+   0xffffffffc0200eb2 <+94>:	ld	sp,16(sp)
+   0xffffffffc0200eb4 <+96>:	sret
+End of assembler dump.
+Breakpoint 5 at 0xffffffffc0200eb4: file kern/trap/trapentry.S, line 140.
+Continuing.
+
+Breakpoint 5, __trapret () at kern/trap/trapentry.S:140
+140	    sret
+1: x/i $pc
+=> 0xffffffffc0200eb4 <__trapret+96>:	sret
+=> 0xffffffffc0200eb4 <__trapret+96>:	sret
+pc             0xffffffffc0200eb4	0xffffffffc0200eb4 <__trapret+96>
+sepc           0x8000a6	8388774
+sstatus        0x8000000000046020	-9223372036854489056
+sp             0x7fffff50	0x7fffff50
+a0             0x2	2
+$6 = 0x0
+0x00000000008000a6 in syscall (num=2, num@entry=18) at user/libs/syscall.c:19
+19	    asm volatile (
+1: x/i $pc
+=> 0x8000a6 <syscall+48>:	sd	a0,28(sp)
+pc             0x8000a6	0x8000a6 <syscall+48>
+a0             0x2	2
+sp             0x7fffff50	0x7fffff50
+$7 = 0x8000a6
+=> 0x8000a6 <syscall+48>:	sd	a0,28(sp)
+   0x8000aa <syscall+52>:	lw	a0,28(sp)
+   0x8000ac <syscall+54>:	addi	sp,sp,144
+   0x8000ae <syscall+56>:	ret
+   0x8000b0 <sys_exit>:	mv	a1,a0
+quit
+Remote communication error.  Target disconnected.: Connection reset by peer.
